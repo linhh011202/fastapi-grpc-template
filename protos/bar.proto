@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package bar;
+
+import "google/api/annotations.proto";
+
+message OrderRequest {
+  string order = 1;
+}
+
+message OrderResponse {
+  string order_status = 1;
+}
+
+service Bar {
+  rpc GetOrder(OrderRequest) returns (OrderResponse) {
+   option (google.api.http) = {
+      post: "/order"
+      body: "*"
+   };
+  };
+}
